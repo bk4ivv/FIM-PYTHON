@@ -16,13 +16,12 @@ from flask_cors import CORS
 from dotenv import load_dotenv
 import cv2
 import numpy as np
-from pyzbar import pyzbar
 import base64
 from io import BytesIO
 from PIL import Image
 
 from supabase import create_client, Client
-from supabase.lib.auth import AuthApiError
+from supabase_auth.errors import AuthApiError
 
 load_dotenv()
 
@@ -191,6 +190,8 @@ def api_scan_qr():
         return jsonify({'error': 'No file selected'}), 400
     
     try:
+        from pyzbar import pyzbar
+
         # Read image
         img = Image.open(file.stream)
         img_array = np.array(img)

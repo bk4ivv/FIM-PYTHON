@@ -1,10 +1,11 @@
 Flask==2.3.3
 Flask-CORS==4.0.0
 Flask-SQLAlchemy==3.0.5
-supabase==2.0.1
+supabase==2.34.1
 python-dotenv==1.0.0
 Pillow==10.0.0
 opencv-python==4.8.0.76
+numpy<2
 pyzbar==0.1.9
 PyPDF2==3.0.1
 reportlab==4.0.4

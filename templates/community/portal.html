@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Community - FIM{% endblock %}
+{% block content %}
+  <h1>Community updates</h1>
+  <p class="muted">Published updates and posts from the FIM community.</p>
+  <section class="grid" aria-label="Community feed">
+    <div>
+      <h2>Official updates</h2>
+      <div id="updates" class="card" aria-live="polite">Loading updates...</div>
+    </div>
+    <div>
+      <h2>Community posts</h2>
+      <div id="posts" class="card" aria-live="polite">Loading posts...</div>
+    </div>
+  </section>
+  <script>
+    async function loadFeed(endpoint, elementId, titleField, bodyField) {
+      const container = document.getElementById(elementId);
+      try {
+        const response = await fetch(endpoint);
+        const items = await response.json();
+        if (!response.ok || !Array.isArray(items)) throw new Error("Feed is unavailable.");
+        container.replaceChildren();
+        if (!items.length) {
+          container.textContent = "No published items yet.";
+          return;
+        }
+        for (const item of items) {
+          const article = document.createElement("article");
+          const heading = document.createElement("h3");
+          const body = document.createElement("p");
+          heading.textContent = item[titleField] || "FIM update";
+          body.textContent = item[bodyField] || "";
+          article.append(heading, body);
+          container.append(article);
+        }
+      } catch {
+        container.textContent = "This feed is temporarily unavailable.";
+      }
+    }
+    loadFeed("{{ url_for('api_community_updates') }}", "updates", "title", "body");
+    loadFeed("{{ url_for('api_community_posts') }}", "posts", "title", "body");
+  </script>
+{% endblock %}

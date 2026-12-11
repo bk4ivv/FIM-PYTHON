@@ -1,0 +1,32 @@
+name: Flask CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Test Flask routes and templates
+        run: python -m unittest discover -s tests -v
+        env:
+          SECRET_KEY: test-secret
+          SUPABASE_URL: http://127.0.0.1:54321
+          SUPABASE_KEY: sb_publishable_test

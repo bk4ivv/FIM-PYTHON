@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}QR scanner - FIM{% endblock %}
+{% block content %}
+  <section class="card">
+    <h1>QR code scanner</h1>
+    <p class="muted">Choose an image containing a QR code. Check the destination before opening any link.</p>
+    <form id="qr-form">
+      <label for="image">Image file</label>
+      <input id="image" name="image" type="file" accept="image/*" required>
+      <p><button type="submit">Scan image</button></p>
+    </form>
+    <p id="scan-message" class="message" role="status" aria-live="polite"></p>
+    <pre id="scan-result" class="card" hidden></pre>
+  </section>
+  <script>
+    document.getElementById("qr-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = document.getElementById("scan-message");
+      const result = document.getElementById("scan-result");
+      result.hidden = true;
+      message.textContent = "Scanning...";
+      try {
+        const response = await fetch("{{ url_for('api_scan_qr') }}", {
+          method: "POST",
+          body: new FormData(event.currentTarget)
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not scan this image.");
+        if (!data.success) {
+          message.textContent = data.error || "No QR code was found.";
+          return;
+        }
+        result.textContent = data.data;
+        result.hidden = false;
+        message.textContent = `${data.count} QR code(s) found.`;
+      } catch (error) {
+        message.textContent = error.message || "Could not scan this image.";
+      }
+    });
+  </script>
+{% endblock %}

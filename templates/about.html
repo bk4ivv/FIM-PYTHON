@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}About FIM{% endblock %}
+{% block content %}
+  <article class="card">
+    <h1>About FIM</h1>
+    <p>FIM helps foreigners living and working in Malaysia find useful services and information in a language they understand.</p>
+    <p>Use the service links to visit official Malaysian websites. FIM does not replace advice from government agencies or qualified professionals.</p>
+    <a class="button" href="{{ url_for('services') }}">Browse services</a>
+  </article>
+{% endblock %}

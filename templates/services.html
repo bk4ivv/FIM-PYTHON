@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ copy.servicePageTitle }} - FIM{% endblock %}
+{% block content %}
+  <section>
+    <h1>{{ copy.servicePageTitle }}</h1>
+    <p class="muted">{{ copy.servicePageSubtitle }}</p>
+    <div class="grid">
+      {% for service in services %}
+        {% set translation = service.translations.get(language, service.translations.english) %}
+        <article class="card">
+          <p aria-hidden="true" style="font-size:2rem;margin:.2rem 0">{{ service.icon }}</p>
+          <h2>{{ translation.title }}</h2>
+          <p>{{ translation.description }}</p>
+          <a class="button" href="{{ service.url }}" target="_blank" rel="noopener noreferrer">
+            {{ copy.officialService }}
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+    <p><a class="button secondary" href="{{ url_for('index') }}">{{ copy.backToLanguages }}</a></p>
+  </section>
+{% endblock %}
