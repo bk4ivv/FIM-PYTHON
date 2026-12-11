@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Log in - FIM{% endblock %}
+{% block content %}
+  <section class="card">
+    <h1>Log in</h1>
+    <form id="auth-form">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p><button type="submit">Log in</button></p>
+      <p id="form-message" class="message" role="status" aria-live="polite"></p>
+    </form>
+    <p>New to FIM? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+  </section>
+  <script>
+    document.getElementById("auth-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = document.getElementById("form-message");
+      const form = new FormData(event.currentTarget);
+      try {
+        const response = await fetch("{{ url_for('api_signin') }}", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: form.get("email"), password: form.get("password") })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Unable to log in.");
+        window.location.assign(result.redirect);
+      } catch (error) {
+        message.textContent = error.message || "Unable to log in.";
+      }
+    });
+  </script>
+{% endblock %}

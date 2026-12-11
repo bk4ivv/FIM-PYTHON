@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ language|default('english') }}" dir="{{ copy.direction|default('ltr') if copy else 'ltr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FIM - Foreigner in Malaysia{% endblock %}</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172b3a; background: #f3f7f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    header { background: #073b4c; color: white; }
+    nav, main, footer { width: min(100% - 2rem, 960px); margin: 0 auto; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem 0; }
+    nav a { color: white; text-decoration: none; }
+    nav .brand { margin-right: auto; font-weight: 750; }
+    main { padding: 2rem 0 3rem; }
+    footer { padding: 1rem 0 2rem; color: #526671; font-size: .9rem; }
+    h1 { line-height: 1.2; }
+    .card { background: white; border: 1px solid #d6e1e5; border-radius: 1rem; padding: 1.25rem; margin: 1rem 0; box-shadow: 0 4px 16px #073b4c0d; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .button, button { display: inline-block; border: 0; border-radius: .6rem; padding: .75rem 1rem; background: #087f8c; color: white; font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; }
+    .button.secondary { background: #e6f1f2; color: #073b4c; }
+    label { display: block; font-weight: 650; margin: .8rem 0 .35rem; }
+    input { width: 100%; max-width: 32rem; border: 1px solid #9aadb5; border-radius: .5rem; padding: .7rem; font: inherit; }
+    :focus-visible { outline: 3px solid #f4a261; outline-offset: 3px; }
+    .muted { color: #526671; }
+    .message { min-height: 1.5rem; }
+    @media (max-width: 520px) { nav { gap: .65rem; } nav .brand { width: 100%; } main { padding-top: 1.25rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="{{ url_for('index') }}">FIM - Foreigner in Malaysia</a>
+      <a href="{{ url_for('services') }}">Services</a>
+      <a href="{{ url_for('qr_scanner') }}">QR scanner</a>
+      <a href="{{ url_for('community') }}">Community</a>
+      <a href="{{ url_for('about') }}">About</a>
+      {% if user_id %}
+        <a href="{{ url_for('logout') }}">Log out</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Log in</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Use official sources for immigration, employment, and medical decisions.</footer>
+</body>
+</html>

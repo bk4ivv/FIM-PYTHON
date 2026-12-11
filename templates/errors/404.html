@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page not found - FIM{% endblock %}
+{% block content %}
+  <section class="card">
+    <h1>Page not found</h1>
+    <p>The page may have moved or the address may be incorrect.</p>
+    <a class="button" href="{{ url_for('index') }}">Return to FIM</a>
+  </section>
+{% endblock %}

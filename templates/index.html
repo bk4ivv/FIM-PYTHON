@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Choose your language - FIM{% endblock %}
+{% block content %}
+  <section class="card">
+    <h1>Choose your language</h1>
+    <p class="muted">Start in the language that feels most comfortable for you.</p>
+    <div class="grid">
+      {% for code, item in languages.items() %}
+        <form method="post" action="{{ url_for('set_language', language=code) }}" class="card">
+          <h2>{{ item.languageName }}</h2>
+          <button type="submit">Continue</button>
+        </form>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

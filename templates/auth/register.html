@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Create an account - FIM{% endblock %}
+{% block content %}
+  <section class="card">
+    <h1>Create an account</h1>
+    <form id="auth-form">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="password">Password (at least 8 characters)</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+      <p><button type="submit">Register</button></p>
+      <p id="form-message" class="message" role="status" aria-live="polite"></p>
+    </form>
+    <p>Already registered? <a href="{{ url_for('login') }}">Log in</a>.</p>
+  </section>
+  <script>
+    document.getElementById("auth-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = document.getElementById("form-message");
+      const form = new FormData(event.currentTarget);
+      try {
+        const response = await fetch("{{ url_for('api_signup') }}", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: form.get("email"), password: form.get("password") })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Unable to register.");
+        message.textContent = result.message || "Check your email to verify your account.";
+      } catch (error) {
+        message.textContent = error.message || "Unable to register.";
+      }
+    });
+  </script>
+{% endblock %}
